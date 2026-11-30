@@ -147,6 +147,7 @@ body{background-image:radial-gradient(520px 420px at 8% 6%,var(--blob1),transpar
 .metrics-grid .rowline{flex-direction:column;align-items:flex-start;justify-content:space-between;gap:8px;padding:14px;border:1px solid var(--glass-line);border-radius:14px;background:rgba(127,127,127,.07)}
 .metrics-grid .rowline:last-child{border-bottom:1px solid var(--glass-line)}
 .metrics-grid .rowline .v{font-size:28px;font-weight:700;letter-spacing:-.6px}
+.dir{font-size:12px;color:var(--dim);min-height:15px}
 .state-name{font-size:30px;font-weight:700;letter-spacing:-.5px}.state-name.good{color:var(--good)}.state-name.bad{color:var(--bad)}
 .state-sub{color:var(--dim);font-size:13px;margin-top:6px;min-height:18px}
 @media print{
@@ -251,7 +252,7 @@ body{background-image:radial-gradient(520px 420px at 8% 6%,var(--blob1),transpar
       <div class="rowline"><span class="k"><svg class="micon" id="rsiIcon" viewBox="0 0 24 24" width="15" height="15"><path d="M4 18c0-5 3-9 8-9s8 4 8 9" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="12" cy="6" r="2.4" stroke="currentColor" stroke-width="2" fill="none"/></svg>Rounded Shoulder Index (RSI)<span class="qtip" data-key="rsi" tabindex="0">?</span></span><span class="v" id="rsiVal">—</span></div>
       <div class="rowline"><span class="k"><svg class="micon" id="neckIcon" viewBox="0 0 24 24" width="15" height="15"><path d="M5 19h14M5 19L15 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M9 19a6 6 0 0 1 3-8" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><span data-i18n="lblNeck">Góc gập cổ (so với chuẩn)</span><span class="qtip" data-key="neck" tabindex="0">?</span></span><span class="v" id="neckVal">—</span></div>
       <div class="rowline"><span class="k"><svg class="micon" id="shTiltIcon" viewBox="0 0 24 24" width="15" height="15"><path d="M4 8h16M12 4v16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M4 8l-2 5h4l-2-5zM20 8l-2 5h4l-2-5z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/></svg><span data-i18n="lblShTilt">Lệch vai (trái/phải)</span><span class="qtip" data-key="shtilt" tabindex="0">?</span></span><span class="v" id="shTiltVal">—</span></div>
-      <div class="rowline"><span class="k"><svg class="micon" id="headTiltIcon" style="transform:rotate(14deg)" viewBox="0 0 24 24" width="15" height="15"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2" fill="none"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i18n="lblHeadTilt">Nghiêng đầu</span><span class="qtip" data-key="headtilt" tabindex="0">?</span></span><span class="v" id="headTiltVal">—</span></div>
+      <div class="rowline"><span class="k"><svg class="micon" id="headTiltIcon" style="transform:rotate(14deg)" viewBox="0 0 24 24" width="15" height="15"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2" fill="none"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i18n="lblHeadTilt">Nghiêng đầu</span><span class="qtip" data-key="headtilt" tabindex="0">?</span></span><span class="v" id="headTiltVal">—</span><span class="dir" id="headTiltDir"></span></div>
       <div class="rowline"><span class="k"><svg class="micon" id="screenDistIcon" viewBox="0 0 24 24" width="15" height="15"><rect x="3" y="4" width="18" height="12" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i18n="lblScreenDist">Khoảng cách tới màn hình</span><span class="qtip" data-key="dist" tabindex="0">?</span></span><span class="v" id="screenDistVal">—</span></div>
       <div class="rowline"><span class="k"><svg class="micon" viewBox="0 0 24 24" width="15" height="15"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 7v5l3 3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="lblStreak">Thời gian lệch liên tục</span></span><span class="v" id="streakVal">0.0s</span></div>
       <div class="rowline"><span class="k"><svg class="micon" viewBox="0 0 24 24" width="15" height="15"><path d="M12 3a5 5 0 0 0-5 5v3c0 1-1 3-2 4h14c-1-1-2-3-2-4V8a5 5 0 0 0-5-5z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/><path d="M10 19a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span data-i18n="lblAlerts">Tổng số lần cảnh báo</span></span><span class="v" id="alertCount">0</span></div>
@@ -379,7 +380,7 @@ const alertCount = document.getElementById('alertCount');
 const goodPct = document.getElementById('goodPct');
 const neckVal = document.getElementById('neckVal');
 const shTiltVal = document.getElementById('shTiltVal');
-const headTiltVal = document.getElementById('headTiltVal');
+const headTiltVal = document.getElementById('headTiltVal'), headTiltDir = document.getElementById('headTiltDir');
 const screenDistVal = document.getElementById('screenDistVal');
 const logBody = document.getElementById('logBody');
 const sessionClock = document.getElementById('sessionClock');
@@ -516,7 +517,7 @@ const I18N = {
 const ISSUES = {
   headForward:{vi:'cúi đầu', en:'head forward'}, shoulderRound:{vi:'gù vai', en:'rounded shoulders'},
   neckBend:{vi:'gập cổ', en:'neck bend'}, shoulderTilt:{vi:'lệch vai', en:'shoulder tilt'},
-  headTilt:{vi:'nghiêng đầu', en:'head tilt'}, tooClose:{vi:'quá gần màn hình', en:'too close to screen'},
+  headTilt:{vi:'nghiêng đầu', en:'head tilt'}, headTiltL:{vi:'nghiêng đầu sang trái', en:'head tilted left'}, headTiltR:{vi:'nghiêng đầu sang phải', en:'head tilted right'}, tooClose:{vi:'quá gần màn hình', en:'too close to screen'},
   leanSide:{vi:'nghiêng người sang một bên', en:'leaning to one side'}, leanFwd:{vi:'chồm người ra trước', en:'leaning forward'},
   leanBack:{vi:'ngả/trượt ra sau', en:'slouching back'}, legCross:{vi:'vắt chéo chân / lệch đùi', en:'crossed legs / uneven thighs'}
 };
@@ -623,7 +624,7 @@ function dist(a,b){ return Math.hypot(a.x-b.x, a.y-b.y); }
 function mid(a,b){ return {x:(a.x+b.x)/2, y:(a.y+b.y)/2}; }
 
 let calibrating=false, calibSamples=[], calibrated=false;
-let baseline = { faceH:0, chinShoulder:0, shoulderW:0, neckAngle:0, shTilt:0, headTilt:0, ipd:0 };
+let baseline = { faceH:0, chinShoulder:0, shoulderW:0, neckAngle:0, shTilt:0, headTilt:0, headTiltS:0, ipd:0 };
 applyI18n();
 
 let badSince=null, alerts=0, sessionStart=null, sessionEndedAt=null, goodMs=0, badMs=0, lastTick=null, currentIssueText='';
@@ -772,7 +773,7 @@ cushZeroBtn.onclick = () => {
 const STATES = {
   upright:['Ngồi thẳng','Upright'], leg_left:['Gác chân trái','Left leg crossed'], leg_right:['Gác chân phải','Right leg crossed'],
   lean_left:['Nghiêng trái','Leaning left'], lean_right:['Nghiêng phải','Leaning right'], lean_fwd:['Dồn người phía trước','Leaning forward'],
-  turtle:['Tư thế rùa cổ','Forward head (turtle neck)'], empty:['Không có người ngồi','No one seated']
+  turtle:['Tư thế cổ rùa','Forward head (turtle neck)'], empty:['Không có người ngồi','No one seated']
 };
 const LEAN_TOWARD_LOADED = true; // true: nghiêng về phía mông chịu tải nhiều hơn; đảo lại nếu dữ liệu thật cho thấy ngược
 const stateName = document.getElementById('stateName'), stateSub = document.getElementById('stateSub');
@@ -793,7 +794,8 @@ function renderState(issues){
   const k = classifyState(issues);
   stateName.textContent = cs(STATES[k][0], STATES[k][1]);
   stateName.className = 'state-name '+(k==='upright'?'good':k==='empty'?'':'bad');
-  stateSub.textContent = issues.map(ti).join(' · ');
+  const note = (cushLive() && cush.base) ? '' : cs('Chưa có dữ liệu đệm: chỉ nhận diện phần đầu–cổ bằng camera, chưa phân biệt được nghiêng người hay gác chân.','No cushion data: only head–neck posture is recognised by the camera; leaning and crossed legs cannot be told apart.');
+  stateSub.textContent = issues.map(ti).join(' · ') + (note ? (issues.length?' — ':'') + note : '');
 }
 function cushCalibrate(){ cush.base = cush.sitBuf.length>=5 ? cushMetrics(meanN(cush.sitBuf)) : null; }
 function cushIssues(issues){
@@ -949,16 +951,17 @@ function metricsFrom(lm){
   const shoulderW = dist(shL, shR);
   const ipd = dist(eyeL, eyeR); // interpupillary distance -> proxy for distance to screen
   // neck flexion angle: vector shoulder-mid -> ear-mid vs vertical (degrees). 0 = ear directly above shoulders.
-  let neckAngle = null, headTilt = null;
+  let neckAngle = null, headTilt = null, headTiltS = null;
   const earVisible = earL && earR && (earL.visibility===undefined || earL.visibility>0.3) && (earR.visibility===undefined || earR.visibility>0.3);
   if(earVisible){
     const earMid = mid(earL, earR);
     const dx = earMid.x - shMid.x, dy = shMid.y - earMid.y; // dy>0 normally (ear above shoulder)
     neckAngle = Math.atan2(Math.abs(dx), Math.abs(dy)) * 180/Math.PI;
     headTilt = Math.abs(earL.y - earR.y) / shoulderW; // ear height difference, normalized
+    headTiltS = (earL.y - earR.y) / shoulderW;        // có dấu: >0 nghiêng sang trái (theo người ngồi), <0 sang phải
   }
   const shTilt = Math.abs(shL.y - shR.y) / shoulderW; // shoulder height difference, normalized
-  return { faceH, chinShoulder, shoulderW, ipd, neckAngle, headTilt, shTilt };
+  return { faceH, chinShoulder, shoulderW, ipd, neckAngle, headTilt, headTiltS, shTilt };
 }
 
 function onResults(results){
@@ -974,7 +977,7 @@ function onResults(results){
   const px = i => smoothed[i] ? [smoothed[i].x*canvasEl.width, smoothed[i].y*canvasEl.height] : null;
   const seg = (a,b,bad)=>{ const P=px(a), Q=px(b); if(!P||!Q) return; ctx.beginPath(); ctx.moveTo(P[0],P[1]); ctx.lineTo(Q[0],Q[1]); ctx.strokeStyle=bad?BAD:OKC; ctx.lineWidth=3; ctx.lineCap='round'; ctx.shadowColor=bad?BAD:OKC; ctx.shadowBlur=8; ctx.stroke(); };
   seg(7,11,has('headForward','neckBend')); seg(8,12,has('headForward','neckBend'));
-  seg(11,12,has('shoulderTilt','shoulderRound')); seg(2,5,has('headTilt','tooClose')); seg(9,10,false);
+  seg(11,12,has('shoulderTilt','shoulderRound')); seg(2,5,has('headTilt','headTiltL','headTiltR','tooClose')); seg(9,10,false);
   [0,2,5,7,8,9,10,11,12].forEach(i=>{ const P=px(i); if(!P) return; ctx.beginPath(); ctx.arc(P[0],P[1],5,0,7); ctx.fillStyle='#fff'; ctx.shadowBlur=6; ctx.fill(); });
   ctx.shadowBlur = 0;
 
@@ -1019,13 +1022,14 @@ function onResults(results){
   if(shBad) issues.push('shoulderTilt');
 
   // head tilt (ear height asymmetry) — only when ears reliably visible
-  if(m.headTilt!==null && baseline.headTilt!==null){
-    const headDev = m.headTilt - baseline.headTilt;
-    animateNumber(headTiltVal, headDev*100, 1, '%', true);
-    const hBad = hy('headTilt', headDev>0.06, headDev<0.04);
+  if(m.headTiltS!==null && baseline.headTiltS!==null){
+    const headDev = m.headTiltS - baseline.headTiltS;          // >0: nghiêng đầu sang trái, <0: sang phải (theo người ngồi)
+    animateNumber(headTiltVal, Math.abs(headDev)*100, 1, '%', false);
+    const hBad = hy('headTilt', Math.abs(headDev)>0.06, Math.abs(headDev)<0.04);
     headTiltVal.className = 'v '+(hBad?'bad':'good'); headTiltIcon.className = 'micon '+(hBad?'bad':'good');
-    if(hBad) issues.push('headTilt');
-  } else { headTiltVal.textContent=tr('lowConfidence'); headTiltVal.className='v'; headTiltIcon.className='micon'; }
+    headTiltDir.textContent = Math.abs(headDev)<0.02 ? cs('Thẳng','Level') : (headDev>0 ? cs('Nghiêng trái','Tilting left') : cs('Nghiêng phải','Tilting right'));
+    if(hBad) issues.push(headDev>0 ? 'headTiltL' : 'headTiltR');
+  } else { headTiltVal.textContent=tr('lowConfidence'); headTiltVal.className='v'; headTiltIcon.className='micon'; headTiltDir.textContent=''; }
 
   const rawDist = m.ipd / baseline.ipd;
   distEma = distEma===null ? rawDist : distEma*(1-DIST_EMA) + rawDist*DIST_EMA;
@@ -1152,7 +1156,7 @@ calibBtn.onclick = () => {
       const avg = k => calibSamples.reduce((s,x)=>s+x[k],0)/calibSamples.length;
       const avgSafe = k => { const vals = calibSamples.map(x=>x[k]).filter(v=>v!==null&&v!==undefined); return vals.length? vals.reduce((a,b)=>a+b,0)/vals.length : null; };
       baseline = { faceH: avg('faceH'), chinShoulder: avg('chinShoulder'), shoulderW: avg('shoulderW'),
-        ipd: avg('ipd'), neckAngle: avgSafe('neckAngle'), headTilt: avgSafe('headTilt'), shTilt: avg('shTilt') };
+        ipd: avg('ipd'), neckAngle: avgSafe('neckAngle'), headTilt: avgSafe('headTilt'), headTiltS: avgSafe('headTiltS'), shTilt: avg('shTilt') };
       calibrated = true; cushCalibrate(); calibQualityReport();
       sessionStart = performance.now(); sessionEndedAt = null; lastTick = null; goodMs=0; badMs=0; alerts=0; alertCount.textContent=0;
       logRows=[]; logBody.innerHTML=''; exportBtn.disabled=true; reportBtn.disabled=true; endBtn.disabled=false; reportCard.style.display='none';
@@ -1238,7 +1242,7 @@ resetBtn.onclick = () => {
   camwrap.classList.remove('warn','bad');
   [fhiVal,rsiVal,neckVal,shTiltVal,headTiltVal,screenDistVal,streakVal,goodPct].forEach(el=>{ delete el.dataset.raw; });
   fhiVal.textContent='—'; rsiVal.textContent='—'; streakVal.textContent='0.0s';
-  neckVal.textContent='—'; shTiltVal.textContent='—'; headTiltVal.textContent='—'; screenDistVal.textContent='—';
+  neckVal.textContent='—'; shTiltVal.textContent='—'; headTiltVal.textContent='—'; headTiltDir.textContent=''; screenDistVal.textContent='—';
   [fhiVal,rsiVal,neckVal,shTiltVal,headTiltVal,screenDistVal].forEach(el=>el.className='v');
   [fhiIcon,rsiIcon,neckIcon,shTiltIcon,headTiltIcon,screenDistIcon].forEach(el=>el.className='micon');
   alertCount.textContent='0'; goodPct.textContent='—';
