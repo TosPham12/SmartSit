@@ -266,6 +266,7 @@ body{background-image:radial-gradient(520px 420px at 8% 6%,var(--blob1),transpar
       </div>
       <div class="note" id="cushStatus"></div>
       <div class="note" id="cushWarn" style="color:var(--bad)"></div>
+      <div class="note" id="cushDiag" style="word-break:break-all"></div>
       <div id="cushBars" style="display:flex;gap:6px;height:56px;align-items:flex-end;margin:10px 0 4px"></div>
       <div id="cushBarLabels" style="display:flex;gap:6px;font-size:11px;color:var(--dim);text-align:center;margin-bottom:8px"></div>
       <div class="rowline"><span class="k">Tổng tải T</span><span class="v" id="cushT">—</span></div>
@@ -735,14 +736,25 @@ function cushRender(){
   cushT.textContent = Math.round(m.T); cushBLR.textContent = m.blr.toFixed(2); cushTLR.textContent = m.tlr.toFixed(2); cushFB.textContent = m.fb.toFixed(2);
   cushWarn.textContent = cush.raw.some(v=>v>=4000) ? cs('Có kênh bão hoà (ADC ≥ 4000): giảm R_M hoặc phủ lớp đệm mềm hơn để lực lan ra.','A channel is saturated (ADC ≥ 4000): lower R_M or add a softer top layer to spread the load.') : '';
 }
+cush.rx = {lines:0, ok:0, last:''};
+const cushDiag = document.getElementById('cushDiag');
+function cushDiagRender(){
+  if(!cush.connected){ cushDiag.textContent = ''; return; }
+  const age = cush.last ? ((performance.now()-cush.last)/1000).toFixed(1) : null;
+  cushDiag.textContent = cs(`Nhận ${cush.rx.lines} dòng, hợp lệ ${cush.rx.ok}`+(age!==null?`, dòng hợp lệ gần nhất ${age}s trước`:'')+(cush.rx.last?` · dòng cuối: "${cush.rx.last}"`:''),
+                           `Received ${cush.rx.lines} lines, ${cush.rx.ok} valid`+(age!==null?`, last valid ${age}s ago`:'')+(cush.rx.last?` · last line: "${cush.rx.last}"`:''));
+}
+setInterval(cushDiagRender, 500);
 function cushParse(line){
-  const p = line.trim().split(',');
+  line = line.trim(); if(!line) return;
+  cush.rx.lines++; cush.rx.last = line.slice(0,80);
+  const p = line.split(/[,;\t ]+/), n = p.map(Number);
   let v;
-  if(p.length===CUSH_N+1) v = p.slice(1).map(Number);      // t_ms,FSR1..FSR4
-  else if(p.length===CUSH_N) v = p.map(Number);            // chỉ có các kênh
+  if(p.length===CUSH_N) v = n;                              // chỉ có các kênh
+  else if(p.length>=CUSH_N+1) v = n.slice(1, CUSH_N+1);     // t_ms,FSR1..FSR4 (cột thừa phía sau được bỏ qua)
   else return;
-  if(v.some(Number.isNaN)) return;                          // dòng tiêu đề bị bỏ qua ở đây
-  cush.raw = v; cush.last = performance.now();
+  if(v.some(x=>!Number.isFinite(x))) return;                // dòng tiêu đề bị bỏ qua ở đây
+  cush.rx.ok++; cush.raw = v; cush.last = performance.now();
   if(cush.zeroing) cush.zeroBuf.push(v);
   if(calibrating) cush.sitBuf.push(v);
   cushRender();
@@ -753,6 +765,8 @@ async function cushConnect(){
     const port = await navigator.serial.requestPort();
     await port.open({baudRate:115200});
     cush.connected = true; cushConnBtn.disabled = true; cushZeroBtn.disabled = false;
+    cush.rx = {lines:0, ok:0, last:''}; cush.last = 0;
+    setTimeout(()=>{ if(cush.connected && cush.rx.ok===0) cushSet('Đã mở cổng nhưng sau 3 giây chưa nhận được dòng hợp lệ. Kiểm tra: baud 115200, dòng dạng t_ms,FSR1..FSR4, đệm đang gửi dữ liệu, không có ứng dụng khác giữ cổng.','Port opened but no valid line after 3 s. Check: baud 115200, line format t_ms,FSR1..FSR4, the cushion is sending, no other app holds the port.'); },3000);
     cushSet('Đã kết nối đệm. Đo nền khi đệm trống, rồi hiệu chuẩn camera khi ngồi thẳng.','Cushion connected. Measure the empty baseline, then calibrate the camera while sitting upright.');
     const dec = new TextDecoderStream(); port.readable.pipeTo(dec.writable).catch(()=>{});
     const reader = dec.readable.getReader(); let carry = '';
