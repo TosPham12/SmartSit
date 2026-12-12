@@ -743,7 +743,7 @@ function cushRender(){
   cushWarn.textContent = cush.raw.some(v=>v>=4000) ? cs('Có kênh bão hoà (ADC ≥ 4000): giảm R_M hoặc phủ lớp đệm mềm hơn để lực lan ra.','A channel is saturated (ADC ≥ 4000): lower R_M or add a softer top layer to spread the load.') : '';
 }
 const LABEL_STATE = {1:'upright',2:'leg_left',3:'leg_right',4:'lean_left',5:'lean_right',6:'lean_fwd',7:'turtle',8:'empty'};
-const CUSH_LABEL_ALERT_FWDHEAD = true;   // nhãn 7 (Forward Head) từ đệm có tính là lỗi cảnh báo như camera không
+const CUSH_LABEL_ALERT_FWDHEAD = false;   // nhãn 7 (Forward Head) từ đệm có tính là lỗi cảnh báo như camera không
 Object.assign(cush, {mode:'raw', stable:null, cand:null, candN:0});
 const cushLabelBox=document.getElementById('cushLabelBox'), cushLabelName=document.getElementById('cushLabelName'), cushLabelCap=document.getElementById('cushLabelCap'), cushRawBox=document.getElementById('cushRaw');
 function cushLabelRender(){
